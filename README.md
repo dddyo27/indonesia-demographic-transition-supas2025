@@ -41,3 +41,26 @@ The project combines statistical analysis using Python and geospatial visualizat
 
 - Python
 - Google Colab
+
+## Provincial Demographic Maps
+
+### Dependency Ratio
+![Dependency Ratio](maps/Dependency_Ratio_FINAL.jpeg)
+
+### Elderly Population (60+)
+![Elderly Population](maps/Penduduk_Lansia_60.jpeg)
+
+### Total Fertility Rate (TFR)
+![TFR](maps/TFR.jpeg)
+
+### Infant Mortality Rate (IMR)
+![IMR](maps/IMR.jpeg)
+
+### Migration In
+![Migration In](maps/Migrasi_Masuk.jpeg)
+
+### Migration Out
+![Migration Out](maps/Migrasi_Keluar.jpeg)
+
+### Net Migration
+![Net Migration](maps/Migrasi_Neto.jpeg)
