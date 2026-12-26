@@ -120,15 +120,14 @@ The following figures present comparisons of demographic indicators across Indon
 
 **F. In-Migration**
 
-![In-Migration](outputs/figures/Migrasi_Masuk.png)
+![In-Migration Map](maps/Migras%20Masuk.jpeg)
 
 **G. Out-Migration**
-
-![Out-Migration](outputs/figures/Migrasi_Keluar.png)
+![Out-Migration Map](maps/Migrasi%20Keluar.jpeg)
 
 **H. Net Migration**
 
-![Net Migration](outputs/figures/Migrasi_Neto.png)
+![Net Migration Map](maps/Migrasi%20Neto.jpeg)
 
 ## 6. Spatial Analysis and Thematic Maps
 
