@@ -158,7 +158,7 @@ The following figures present the statistical outputs generated using Python in 
 
 ### 6.9 Spearman Correlation Heatmap
 
-![Spearman Correlation Heatmap](outputs/figures/NamaFileHeatmap.png)
+![Spearman Correlation Heatmap](outputs/figures/Korelasi_Spearman_Heatmap.png)
 
 ## 7. Processed Dataset and Statistical Tables
 
