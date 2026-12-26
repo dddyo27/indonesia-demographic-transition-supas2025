@@ -1,251 +1,279 @@
-# Indonesia Demographic Transition Analysis — SUPAS 2025
 
-### Provincial Demographic Analysis Using Python, QGIS, and Geospatial Visualization
+# Provincial Demographic Analysis of Indonesia Using SUPAS 2025
+
+A provincial-level demographic analysis of Indonesia using data from the 2025 Intercensal Population Survey (SUPAS 2025), published by Statistics Indonesia (BPS).
+
+This project examines demographic characteristics and differences across 38 Indonesian provinces through statistical analysis, data visualization, and thematic mapping.
+
+The analysis combines Python-based data processing in Google Colab with geospatial visualization using QGIS.
+
+---
 
 ## 1. Project Overview
 
-This project examines demographic characteristics and spatial variations across 38 provinces in Indonesia using data from the 2025 Intercensal Population Survey (SUPAS 2025), published by Statistics Indonesia (Badan Pusat Statistik/BPS).
+Indonesia has diverse demographic characteristics across its provinces. Differences in fertility, mortality, population ageing, dependency ratios, and migration provide important insights into regional demographic conditions.
 
-The analysis combines statistical processing using Python and spatial visualization using QGIS to explore differences in population dependency, ageing, fertility, mortality, and migration patterns across Indonesian provinces.
+This project aims to:
 
-The project aims to provide a provincial-level overview of demographic conditions through statistical summaries, correlation analysis, provincial rankings, and thematic maps.
+- Examine demographic indicators across 38 Indonesian provinces.
+- Identify provinces with the highest and lowest values for selected indicators.
+- Explore relationships between demographic variables using Spearman correlation.
+- Visualize provincial demographic patterns through thematic maps.
+- Present statistical outputs in figures and downloadable tables.
 
 ## 2. Data Source
 
-**Primary data source:**
+**Primary source:**  
+Statistics Indonesia (Badan Pusat Statistik/BPS).
 
-- Institution: Statistics Indonesia (BPS)
-- Publication: Penduduk dan Indikator Kependudukan Hasil Survei Penduduk Antar Sensus 2025
-- Survey: SUPAS 2025
-- Geographic coverage: 38 provinces in Indonesia
-- Unit of analysis: Province
+**Dataset:**  
+Hasil Survei Penduduk Antar Sensus (SUPAS) 2025.
 
-The dataset used in this project was compiled from the provincial statistical tables in the BPS publication.
+The provincial dataset was compiled from relevant SUPAS 2025 tables and contains demographic indicators for 38 provinces in Indonesia.
+
+**Geographical data:**  
+Provincial administrative boundaries of Indonesia (38 provinces).
 
 ## 3. Demographic Indicators
 
-Nine demographic indicators were included in the analysis.
+The analysis covers nine demographic indicators:
 
-| Indicator | Description | Unit |
-|---|---|---|
-| Dependency Ratio | Population dependency ratio | Percent |
-| Elderly Population (60+) | Share of population aged 60 and above | Percent |
-| Total Fertility Rate (TFR) | Average number of children per woman | Children per woman |
-| Infant Mortality Rate (IMR) | Infant deaths per 1,000 live births | Per 1,000 live births |
-| Child Mortality Rate (CMR) | Deaths among children aged 1–4 | Per 1,000 |
-| Under-Five Mortality Rate (U5MR) | Under-five deaths per 1,000 live births | Per 1,000 live births |
-| In-Migration | Total number of incoming migrants | Persons |
-| Out-Migration | Total number of outgoing migrants | Persons |
-| Net Migration | Difference between in-migration and out-migration | Persons |
+| Indicator | Description |
+|---|---|
+| Dependency Ratio | Ratio of dependent-age population to working-age population |
+| Elderly Population (60+) | Percentage of population aged 60 and above |
+| Total Fertility Rate (TFR) | Average number of children per woman |
+| Infant Mortality Rate (IMR) | Infant deaths per 1,000 live births |
+| Child Mortality Rate (CMR) | Deaths among children aged 1–4 per 1,000 |
+| Under-Five Mortality Rate (U5MR) | Under-five deaths per 1,000 live births |
+| In-Migration | Total number of incoming migrants |
+| Out-Migration | Total number of outgoing migrants |
+| Net Migration | Difference between in-migration and out-migration |
 
 ## 4. Methodology
 
-The project was conducted through several stages:
+The project was conducted through the following stages:
 
-1. **Data Collection:** Compiling provincial demographic indicators from the BPS SUPAS 2025 publication.
-2. **Data Preparation:** Organizing the data into a structured dataset and checking missing values.
-3. **Descriptive Statistics:** Calculating statistical summaries, including mean, standard deviation, minimum, and maximum.
-4. **Provincial Ranking:** Identifying provinces with the highest and lowest values for each indicator.
-5. **Correlation Analysis:** Applying Spearman rank correlation to examine relationships between demographic indicators.
-6. **Statistical Visualization:** Producing comparative charts and a correlation heatmap using Python.
-7. **Spatial Analysis:** Joining demographic attributes with provincial administrative boundaries in QGIS.
-8. **Thematic Mapping:** Creating provincial-level maps to visualize geographical variations.
+### 4.1 Data Preparation
 
-## 5. Statistical Analysis and Results
+- Compiled provincial demographic indicators from BPS SUPAS 2025.
+- Organized the data into a structured Excel dataset.
+- Selected 38 provinces and excluded the national aggregate row from provincial analysis.
+- Checked missing values and prepared the dataset for analysis.
 
-### 5.1 Descriptive Statistics
+### 4.2 Statistical Analysis Using Python
 
-Descriptive statistics were calculated to summarize demographic variations across the 38 provinces.
+Python analysis was conducted in Google Colab using:
 
-| Indicator | Mean | Minimum | Maximum |
-|---|---:|---:|---:|
-| Dependency Ratio (%) | 46.23 | 35.83 | 75.40 |
-| Elderly Population 60+ (%) | 10.28 | 6.71 | 17.83 |
-| Total Fertility Rate (TFR) | 2.29 | 1.79 | 2.78 |
-| Infant Mortality Rate (IMR) | 18.77 | 9.26 | 37.04 |
-| Child Mortality Rate (CMR) | 3.77 | 1.47 | 10.37 |
-| Under-Five Mortality Rate (U5MR) | 22.54 | 10.73 | 46.80 |
+- Pandas for data processing.
+- NumPy for numerical operations.
+- Matplotlib and Seaborn for visualization.
+- SciPy for statistical analysis.
 
-Complete descriptive statistics: [View CSV](outputs/tables/Statistik_Deskriptif.csv)
+The analysis includes:
 
-### 5.2 Provincial Ranking Analysis
+1. Descriptive statistics.
+2. Provincial ranking (top five and bottom five).
+3. Spearman rank correlation analysis.
+4. Heatmap visualization of demographic correlations.
+5. Scatter plots to explore selected relationships between demographic indicators.
 
-Provincial rankings were generated to compare demographic indicators and identify geographical differences.
+### 4.3 Geospatial Analysis Using QGIS
 
-| Indicator | Output |
-|---|---|
-| Dependency Ratio | [View ranking](outputs/tables/Ranking_Rasio_Ketergantungan.csv) |
-| Elderly Population 60+ | [View ranking](outputs/tables/Ranking_Lansia_60+.csv) |
-| TFR | [View ranking](outputs/tables/Ranking_TFR.csv) |
-| IMR | [View ranking](outputs/tables/Ranking_IMR.csv) |
-| CMR | [View ranking](outputs/tables/Ranking_CMR.csv) |
-| U5MR | [View ranking](outputs/tables/Ranking_U5MR.csv) |
-| In-Migration | [View ranking](outputs/tables/Ranking_Migrasi_Masuk.csv) |
-| Out-Migration | [View ranking](outputs/tables/Ranking_Migrasi_Keluar.csv) |
-| Net Migration | [View ranking](outputs/tables/Ranking_Migrasi_Neto.csv) |
+QGIS was used to:
 
-### 5.3 Correlation Analysis
+- Prepare and join provincial demographic data with administrative boundaries.
+- Conduct attribute and geometry checks.
+- Classify demographic indicators.
+- Create provincial thematic maps.
+- Export map layouts for presentation.
 
-Spearman rank correlation was used to examine statistical associations among the demographic indicators.
+## 5. Thematic Maps
 
-The correlation matrix provides an overview of the direction and strength of relationships between selected demographic variables.
+The following maps illustrate the spatial distribution of demographic indicators across Indonesia's 38 provinces.
 
-![Spearman Correlation Heatmap](outputs/figures/Korelasi_Spearman_Heatmap.png)
+### 5.1 Dependency Ratio
 
-Complete correlation matrix: [View Spearman Correlation CSV](outputs/tables/Korelasi_Spearman.csv)
+![Dependency Ratio Map](maps/Dependency_Ratio_FINAL.jpeg)
 
-### 5.4 Statistical Visualizations
+### 5.2 Elderly Population (60+)
 
-The following figures present comparisons of demographic indicators across Indonesian provinces.
+![Elderly Population Map](maps/Penduduk_Lansia_60.jpeg)
 
-**A. Dependency Ratio**
+### 5.3 Total Fertility Rate (TFR)
 
-![Dependency Ratio](outputs/figures/Rasio_Ketergantungan.png)
+![Total Fertility Rate Map](maps/TFR.jpeg)
 
-**B. Elderly Population (60+)**
+### 5.4 Infant Mortality Rate (IMR)
 
-![Elderly Population](outputs/figures/Lansia_60+.png)
+![Infant Mortality Rate Map](maps/IMR.jpeg)
 
-**C. Total Fertility Rate (TFR)**
+### 5.5 Net Migration
 
-![Total Fertility Rate](outputs/figures/TFR.png)
+![Net Migration Map](maps/Migrasi_Neto.jpeg)
 
-**D. Infant Mortality Rate (IMR)**
+### 5.6 In-Migration
 
-![Infant Mortality Rate](outputs/figures/IMR.png)
+![In-Migration Map](maps/Migrasi_Masuk.jpeg)
 
-**E. Under-Five Mortality Rate (U5MR)**
+### 5.7 Out-Migration
 
-![Under-Five Mortality Rate](outputs/figures/U5MR.png)
+![Out-Migration Map](maps/Migrasi_Keluar.jpeg)
 
-**F. In-Migration**
+## 6. Statistical Analysis and Figures
 
-![In-Migration Map](maps/Migras%20Masuk.jpeg)
-
-**G. Out-Migration**
-![Out-Migration Map](maps/Migrasi%20Keluar.jpeg)
-
-**H. Net Migration**
-
-![Net Migration Map](maps/Migrasi%20Neto.jpeg)
-
-## 6. Spatial Analysis and Thematic Maps
-
-Spatial analysis was conducted using QGIS by joining the demographic dataset with provincial administrative boundary data.
-
-Seven thematic maps were produced to illustrate the geographical distribution of selected demographic indicators.
+The following figures present the statistical outputs generated using Python in Google Colab.
 
 ### 6.1 Dependency Ratio
 
-![Dependency Ratio Map](<maps/Dependency Ratio FINAL.jpeg>)
+![Dependency Ratio Figure](outputs/figures/Rasio_Ketergantungan.png)
 
 ### 6.2 Elderly Population (60+)
 
-![Elderly Population Map](<maps/Penduduk Lansia Usia 60.jpeg>)
+![Elderly Population Figure](outputs/figures/Lansia_60+.png)
 
 ### 6.3 Total Fertility Rate (TFR)
 
-![TFR Map](<maps/TFR.jpeg>)
+![TFR Figure](outputs/figures/TFR.png)
 
 ### 6.4 Infant Mortality Rate (IMR)
 
-![IMR Map](<maps/IMR.jpeg>)
+![IMR Figure](outputs/figures/IMR.png)
 
-### 6.5 Net Migration
+### 6.5 Under-Five Mortality Rate (U5MR)
 
-![Net Migration Map](<maps/Migrasi Neto.jpeg>)
+![U5MR Figure](outputs/figures/U5MR.png)
 
 ### 6.6 In-Migration
 
-![In-Migration Map](<maps/Migras Masuk.jpeg>)
+![In-Migration Figure](outputs/figures/Migrasi_Masuk.png)
 
 ### 6.7 Out-Migration
 
-![Out-Migration Map](<maps/Migrasi Keluar.jpeg>)
+![Out-Migration Figure](outputs/figures/Migrasi_Keluar.png)
 
-## 7. Processed Dataset
+### 6.8 Net Migration
 
-The processed dataset contains demographic indicators for 38 Indonesian provinces.
+![Net Migration Figure](outputs/figures/Migrasi_Neto.png)
 
-[View Processed Dataset — 38 Provinces](outputs/tables/Dataset_38_Provinsi.csv)
+### 6.9 Spearman Correlation Heatmap
 
-## 8. Tools and Technologies
+![Spearman Correlation Heatmap](outputs/figures/NamaFileHeatmap.png)
 
-| Tool | Purpose |
+## 7. Processed Dataset and Statistical Tables
+
+The processed dataset and statistical outputs are available in CSV format.
+
+### 7.1 Main Dataset and Descriptive Statistics
+
+- [Dataset of 38 Provinces](outputs/tables/Dataset_38_Provinsi.csv)
+- [Descriptive Statistics](outputs/tables/Statistik_Deskriptif.csv)
+- [Spearman Correlation Matrix](outputs/tables/Korelasi_Spearman.csv)
+
+### 7.2 Provincial Rankings
+
+**Demographic indicators**
+
+- [Dependency Ratio Ranking](outputs/tables/Ranking_Rasio_Ketergantungan.csv)
+- [Elderly Population Ranking (60+)](outputs/tables/Ranking_Lansia_60+.csv)
+- [TFR Ranking](outputs/tables/Ranking_TFR.csv)
+
+**Mortality indicators**
+
+- [IMR Ranking](outputs/tables/Ranking_IMR.csv)
+- [CMR Ranking](outputs/tables/Ranking_CMR.csv)
+- [U5MR Ranking](outputs/tables/Ranking_U5MR.csv)
+
+**Migration indicators**
+
+- [In-Migration Ranking](outputs/tables/Ranking_Migrasi_Masuk.csv)
+- [Out-Migration Ranking](outputs/tables/Ranking_Migrasi_Keluar.csv)
+- [Net Migration Ranking](outputs/tables/Ranking_Migrasi_Neto.csv)
+
+## 8. Key Analytical Considerations
+
+Several considerations are important when interpreting the results:
+
+- The analysis covers 38 provinces in Indonesia.
+- Migration indicators represent absolute numbers of migrants, not population-standardized migration rates.
+- Missing migration values are retained as missing data and are not treated as zero.
+- Spearman correlation describes the strength and direction of monotonic associations; it does not establish causality.
+- Correlation results should be interpreted carefully, particularly where mortality indicators show very high correlations.
+- The compiled dataset should be checked against the original BPS publication before being used for further research or policy conclusions.
+
+## 9. Tools and Technologies
+
+| Tool | Application |
 |---|---|
-| Python | Data processing and statistical analysis |
-| Google Colab | Cloud-based Python notebook environment |
-| Pandas | Data manipulation and statistical summaries |
-| NumPy | Numerical operations |
-| Matplotlib | Statistical charts and visualization |
-| Seaborn | Correlation heatmap visualization |
+| Python | Statistical analysis and data processing |
+| Google Colab | Cloud-based Python environment |
+| Pandas and NumPy | Data manipulation |
+| Matplotlib and Seaborn | Statistical visualization |
 | SciPy | Statistical analysis |
 | QGIS | Geospatial analysis and thematic mapping |
 | GitHub | Project documentation and version control |
 
-## 9. Repository Structure
+## 10. Repository Structure
 
 ```text
 indonesia-demographic-transition-supas2025/
 │
 ├── maps/
-│   ├── Dependency Ratio FINAL.jpeg
+│   ├── Dependency_Ratio_FINAL.jpeg
 │   ├── IMR.jpeg
-│   ├── Migras Masuk.jpeg
-│   ├── Migrasi Keluar.jpeg
-│   ├── Migrasi Neto.jpeg
-│   ├── Penduduk Lansia Usia 60.jpeg
+│   ├── Migrasi_Keluar.jpeg
+│   ├── Migrasi_Masuk.jpeg
+│   ├── Migrasi_Neto.jpeg
+│   ├── Penduduk_Lansia_60.jpeg
 │   └── TFR.jpeg
 │
 ├── outputs/
 │   ├── figures/
-│   │   ├── Rasio_Ketergantungan.png
-│   │   ├── Lansia_60+.png
-│   │   ├── TFR.png
 │   │   ├── IMR.png
-│   │   ├── U5MR.png
-│   │   ├── Migrasi_Masuk.png
+│   │   ├── Lansia_60+.png
 │   │   ├── Migrasi_Keluar.png
+│   │   ├── Migrasi_Masuk.png
 │   │   ├── Migrasi_Neto.png
-│   │   └── Korelasi_Spearman_Heatmap.png
+│   │   ├── NamaFileHeatmap.png
+│   │   ├── Rasio_Ketergantungan.png
+│   │   ├── TFR.png
+│   │   └── U5MR.png
 │   │
 │   └── tables/
 │       ├── Dataset_38_Provinsi.csv
-│       ├── Statistik_Deskriptif.csv
 │       ├── Korelasi_Spearman.csv
-│       └── Ranking_*.csv
+│       ├── Ranking_CMR.csv
+│       ├── Ranking_IMR.csv
+│       ├── Ranking_Lansia_60+.csv
+│       ├── Ranking_Migrasi_Keluar.csv
+│       ├── Ranking_Migrasi_Masuk.csv
+│       ├── Ranking_Migrasi_Neto.csv
+│       ├── Ranking_Rasio_Ketergantungan.csv
+│       ├── Ranking_TFR.csv
+│       ├── Ranking_U5MR.csv
+│       └── Statistik_Deskriptif.csv
 │
 ├── Analisis_Demografi_SUPAS2025.ipynb
-├── requirements.txt
 └── README.md
 ```
 
-## 10. Limitations
+## 11. Reproducibility
 
-Several limitations should be considered when interpreting the results:
+The Python analysis notebook is available in this repository:
 
-- Some provincial migration values are unavailable due to data reliability considerations in the original publication.
-- Missing migration values are retained as missing values and are not treated as zero.
-- Migration indicators represent absolute numbers of persons rather than population-standardized migration rates.
-- The elderly population indicator refers to people aged 60 and above, not 65 and above.
-- Spearman correlation indicates statistical association and does not establish causality.
-- Correlation results among mortality indicators require further validation against the original BPS publication.
-- The dataset was compiled from published tables and should be checked against the original source before being used for further research.
+[Analisis_Demografi_SUPAS2025.ipynb](Analisis_Demografi_SUPAS2025.ipynb)
 
-## 11. Conclusion
+The notebook contains the data preparation, statistical analysis, visualization, and export procedures used in this project.
 
-This project demonstrates how demographic data can be integrated with statistical computing and geospatial visualization to examine population characteristics across Indonesian provinces.
+To reproduce the analysis, open the notebook using Google Colab and provide the required input dataset.
 
-By combining Python-based statistical analysis and QGIS thematic mapping, the project provides a multidimensional overview of demographic variations in Indonesia based on SUPAS 2025.
+## 12. Author
 
-The resulting repository serves as a reproducible academic portfolio showcasing data preparation, statistical analysis, visualization, and geospatial mapping workflows.
+Developed as an academic geospatial and demographic analysis project.
 
-## 12. Author and Project Repository
+**Focus areas:**  
+Demographic Analysis | GIS | Spatial Data Visualization | Python | Population Studies
 
-**Project:** Indonesia Demographic Transition Analysis — SUPAS 2025
+---
 
-**Repository:** [GitHub Project](https://github.com/dddyo27/indonesia-demographic-transition-supas2025)
-
-**Tools:** Python, Google Colab, QGIS, and GitHub
-
-**Data Source:** Statistics Indonesia (BPS), SUPAS 2025.
+**Data source:** Statistics Indonesia (BPS), SUPAS 2025.
